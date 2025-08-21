@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flashcards Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Flashcards Trainer</h1>
+
+      <div class="controls">
+        <label class="mode">
+          Режим:
+          <select id="modeSelect" aria-label="Режим тренировки">
+            <option value="en-ru">EN → RU</option>
+            <option value="ru-en">RU → EN</option>
+          </select>
+        </label>
+
+        <button id="restartBtn" class="ghost" title="Перезапустить">↺ Сброс</button>
+      </div>
+    </header>
+
+    <section class="progress">
+      <div id="progressText">0 / 0</div>
+      <div class="bar">
+        <div id="progressBar" class="fill" style="width:0%"></div>
+      </div>
+    </section>
+
+    <section id="card" class="card" aria-live="polite">
+      <div class="tag" id="tagLang">EN</div>
+      <div id="prompt" class="prompt">…</div>
+
+      <form id="answerForm" autocomplete="off">
+        <input
+          id="answerInput"
+          type="text"
+          placeholder="Введите перевод"
+          aria-label="Ваш ответ"
+          autofocus
+        />
+        <div class="buttons">
+          <button type="submit" id="checkBtn">Проверить</button>
+          <button type="button" id="skipBtn" class="ghost">Пропустить</button>
+        </div>
+      </form>
+
+      <div id="feedback" class="feedback" hidden></div>
+    </section>
+
+    <section id="summary" class="summary" hidden>
+      <h2>Результаты</h2>
+      <div class="grid">
+        <div class="stat">
+          <div class="stat-num" id="statCorrect">0</div>
+          <div class="stat-label">Правильно</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statWrong">0</div>
+          <div class="stat-label">Ошибки</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statPercent">0%</div>
+          <div class="stat-label">Процент</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" id="statTime">0с</div>
+          <div class="stat-label">Время</div>
+        </div>
+      </div>
+
+      <details class="mistakes">
+        <summary>Где были ошибки</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Слово</th>
+              <th>Правильный перевод</th>
+              <th>Ваш ответ</th>
+            </tr>
+          </thead>
+          <tbody id="mistakesBody"></tbody>
+        </table>
+      </details>
+
+      <div class="summary-actions">
+        <button id="againBtn">Пройти заново</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Список слов взят с твоего скриншота. Порядок карточек — случайный.</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
